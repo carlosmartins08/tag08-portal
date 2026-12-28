@@ -3,7 +3,6 @@ const paths = [
   "/",
   "/servicos/gestao-de-redes-sociais",
   "/contato",
-  "/cliente/onboarding",
   "/servicos/process-intelligence"
 ];
 

@@ -11,7 +11,7 @@
 
 Levamos a segurança da TAG08 a sério. Se você identificar uma vulnerabilidade, informe-a de forma privada para que possamos investigar e corrigir o problema antes de qualquer divulgação pública.
 
-Envie o relato para **seguranca@tag08.example**. Este é um endereço fictício de documentação e deve ser substituído por um canal monitorado antes da publicação pública do repositório.
+Use o [formulário privado de segurança do GitHub](https://github.com/carlosmartins08/tag08-portal/security/advisories/new). A equipe do repositório acompanha o relato nessa conversa privada.
 
 Inclua, sempre que possível:
 
