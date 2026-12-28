@@ -123,8 +123,18 @@ test("atalhos móveis mantêm serviços e cases visíveis após a rolagem", asyn
     })).toBe(true);
   };
 
+  const selected = page.locator('#diagnostico [role="group"] > button[aria-pressed="true"]');
+  const firstPhase = await selected.getAttribute("aria-label");
+  const signals = page.locator("#diagnostico .tag08-diagnostic-signal");
+  expect(await signals.count()).toBeGreaterThan(0);
+  expect(await signals.evaluateAll(cards => cards.every(card => {
+    const bounds = card.getBoundingClientRect();
+    return bounds.left >= 0 && bounds.right <= innerWidth + 1;
+  }))).toBe(true);
+
   await page.locator('#hero a[href="#servicos-principais"]').first().click();
   await expectSectionStart("#servicos-principais");
   await page.locator("#portfolio-marcas").evaluate(element => element.scrollIntoView({ block: "start" }));
   await expectSectionStart("#portfolio-marcas");
+  await expect(selected).toHaveAttribute("aria-label", firstPhase!);
 });

@@ -1424,7 +1424,9 @@ export default function Home({ onNavigate, contactHref, locale = "pt" }: HomePro
                             <button
                               type="button"
                               key={p.id}
-                              onMouseEnter={(e) => {
+                              onPointerMove={(e) => {
+                                // A scroll can put this button under a stationary cursor.
+                                if (e.pointerType !== "mouse" || isPillActive) return;
                                 e.stopPropagation();
                                 setActiveDiagPhase(phase.id as any);
                                 setHoveredPill(p.id);
@@ -1484,7 +1486,7 @@ export default function Home({ onNavigate, contactHref, locale = "pt" }: HomePro
                     <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-secondary/15 to-transparent" />
 
                     {/* ESQUERDA: RESUMO DA FASE & METRICAS DE RISCO (col-span-4) */}
-                    <div className="col-span-12 lg:col-span-4 flex flex-col justify-between space-y-6 relative z-10">
+                    <div className="min-w-0 col-span-1 lg:col-span-4 flex flex-col justify-between space-y-6 relative z-10">
                       <div className="space-y-4">
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-brand-secondary animate-pulse" />
@@ -1524,7 +1526,7 @@ export default function Home({ onNavigate, contactHref, locale = "pt" }: HomePro
                     </div>
 
                     {/* DIREITA: CARDS DE SINTOMAS INDIVIDUAIS EM UM SEGUNDO GRID (col-span-8) */}
-                    <div className="col-span-12 lg:col-span-8 border-t lg:border-t-0 lg:border-l border-white/[0.04] pt-6 lg:pt-0 lg:pl-8 flex flex-col justify-between space-y-6 relative z-10 text-left">
+                    <div className="min-w-0 col-span-1 lg:col-span-8 border-t lg:border-t-0 lg:border-l border-white/[0.04] pt-6 lg:pt-0 lg:pl-8 flex flex-col justify-between space-y-6 relative z-10 text-left">
                       
                       <div className="space-y-4">
                         <span className="tag08-meta text-xs text-zinc-300 font-bold tracking-widest uppercase block border-b border-white/[0.03] pb-2">
@@ -1539,7 +1541,9 @@ export default function Home({ onNavigate, contactHref, locale = "pt" }: HomePro
                             return (
                               <div
                                 key={symptom.id}
-                                onMouseEnter={() => setHoveredPill(symptom.id)}
+                                onPointerMove={(event) => {
+                                  if (event.pointerType === "mouse" && !isThisSymptomActive) setHoveredPill(symptom.id);
+                                }}
                                 onClick={() => setHoveredPill(symptom.id)}
                                 onKeyDown={(event) => activateOnKeyboard(event, () => setHoveredPill(symptom.id))}
                                 role="button"

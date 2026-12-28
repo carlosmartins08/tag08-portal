@@ -15,7 +15,7 @@ Atualizado em: `2026-12-28`
 
 - A [verificação da #6](https://github.com/carlosmartins08/tag08-portal/actions/runs/52297536818) passou em `c3def08`. As auditorias npm de produção e desenvolvimento não apontaram vulnerabilidades. A integridade e as assinaturas do registro foram verificadas. O Prisma CLI 7.10.1 continua sem atestação individual de origem publicada pelo fornecedor.
 - A #7 parte dessa versão da #6. O teste que precisa de PostgreSQL usa dados sintéticos em um banco descartável separado do site. A configuração pública continua com onboarding desativado e resposta HTTP 404.
-- Ao atualizar o Next, conferir o formato dos scripts locais no HTML gerado pelo modo standalone, executar os testes de abertura da Home e conferir os atalhos em telas pequenas. A preparação preserva os links nativos e inicia os scripts mesmo se a imagem falhar.
+- Ao atualizar o Next, conferir o formato dos scripts locais no HTML gerado pelo modo standalone, executar os testes de abertura da Home e conferir os atalhos em telas pequenas. O diagnóstico mantém as seleções ao rolar e respeita a largura da grade móvel. A revisão dos arquivos da Home preservou todos os textos em PT, EN e ES. A preparação preserva os links nativos e inicia os scripts mesmo se a imagem falhar.
 - A situação dos testes deve ser conferida no último commit de cada PR. A integração na `main` dispara publicação automática e está fora desta etapa.
 
 ## Continuidade — Segurança 01.2 — 2026-11-25

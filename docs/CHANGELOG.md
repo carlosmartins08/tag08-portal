@@ -4,7 +4,7 @@
 
 - PR #6. Dependências transitivas corrigidas sem mudança de versão principal do Prisma. O diagnóstico da Home aparece uma só vez desde o HTML inicial e mantém a navegação por teclado.
 - PR #7. Os testes usam Node 24 e ações fixadas por commit. A auditoria de desempenho mede quatro páginas em dois perfis e verifica separadamente a resposta 404 do onboarding. O canal de segurança aponta para o formulário privado do GitHub.
-- A abertura da Home prioriza a imagem principal no celular e preserva a altura real das seções para navegação por atalhos. A animação contínua da imagem fica desativada em telas pequenas com toque.
+- A abertura da Home prioriza a imagem principal no celular e preserva a altura real das seções para navegação por atalhos. A rolagem sob um cursor parado mantém a etapa do diagnóstico e os cartões cabem na grade móvel. A animação contínua da imagem fica desativada em telas pequenas com toque.
 - Revisar e editar o onboarding não enviam o formulário. O fluxo de confirmação, repetição segura e revogação passa a ser verificado em PostgreSQL 16 descartável. A funcionalidade continua desativada no site.
 
 ## 2026-11-26
