@@ -9,7 +9,14 @@
 
 - Home cases use a responsive, manually controlled editorial carousel with keyboard/touch navigation, a visible next-card cue, and non-repeated client names. Alugue por Temporada and Luciana Gadelha use their matching local logos under route-specific evidence approvals; the remaining cases use typographic identification. Case detail publication remains independently gated.
 
-Atualizado em: `2026-11-26`
+Atualizado em: `2026-12-28`
+
+## Validação isolada das PRs #6 e #7
+
+- A [verificação da #6](https://github.com/carlosmartins08/tag08-portal/actions/runs/52297536818) passou em `c3def08`. As auditorias npm de produção e desenvolvimento não apontaram vulnerabilidades. A integridade e as assinaturas do registro foram verificadas. O Prisma CLI 7.10.1 continua sem atestação individual de origem publicada pelo fornecedor.
+- A #7 parte dessa versão da #6. O teste que precisa de PostgreSQL usa dados sintéticos em um banco descartável separado do site. A configuração pública continua com onboarding desativado e resposta HTTP 404.
+- Ao atualizar o Next, conferir o formato dos scripts locais no HTML gerado pelo modo standalone, executar os testes de abertura da Home e conferir os atalhos em telas pequenas. A preparação preserva os links nativos e inicia os scripts mesmo se a imagem falhar.
+- A situação dos testes deve ser conferida no último commit de cada PR. A integração na `main` dispara publicação automática e está fora desta etapa.
 
 ## Continuidade — Segurança 01.2 — 2026-11-25
 
@@ -94,8 +101,8 @@ Atualizado em: `2026-11-26`
 
 ## Checkpoint executável
 
-- Última missão concluída: Segurança 01.6 foi concluída localmente: parser de contagens corrigido, oito aprovações EN/ES revisadas e fingerprints validados após incorporar a main `0a27c51` (merge `d219072`). Gate local passou; validação remota pendente.
-- Próxima missão autorizada: após autorização específica, fazer push normal da branch existente para atualizar o PR #6 e obter CI; não realizar merge ou deploy.
+- Última missão concluída: a PR #6 passou na verificação remota em `c3def08`. A PR #7 reúne as verificações adicionais de desempenho, navegação e formulário em ambiente isolado.
+- Próxima missão autorizada: validar a versão mais recente da #7 e encaminhar as duas PRs para revisão. Preservar a `main`, o site público e a hospedagem até autorização para integrar.
 - Antes de desenvolver: `npm run continuity:status`. O lan?ador `npm run dev` confirma a identidade do checkout, falha se a porta solicitada estiver ocupada e inicia somente o renderizador com os gates p?blicos.
 - Antes de commitar: o hook local exige `docs/PROJECT_STATE.md` e `docs/CHANGELOG.md` no mesmo commit de qualquer alteração de comportamento. Para ativá-lo em uma instalação existente: `npm run setup:hooks`.
 - CI: o workflow busca o histórico completo para validar o commit-base, pois um checkout raso não permite provar a ancestralidade da branch.

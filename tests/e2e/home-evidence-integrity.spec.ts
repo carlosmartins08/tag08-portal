@@ -102,3 +102,29 @@ test.describe("integridade de evidências na Home", () => {
     }
   });
 });
+
+test("atalhos móveis mantêm serviços e cases visíveis após a rolagem", async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route("**/*", route =>
+    new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue() : route.abort()
+  );
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const expectSectionStart = async (id: string) => {
+    // A section can cross the viewport during smooth scrolling and then move
+    // out of view as earlier sections acquire their final height.
+    await expect.poll(() => page.locator(id).evaluate(async section => {
+      const top = section.getBoundingClientRect().top;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const end = section.getBoundingClientRect().top;
+      return Math.abs(top - end) < 1 && end >= -1 && end < innerHeight / 3;
+    })).toBe(true);
+  };
+
+  await page.locator('#hero a[href="#servicos-principais"]').first().click();
+  await expectSectionStart("#servicos-principais");
+  await page.locator("#portfolio-marcas").evaluate(element => element.scrollIntoView({ block: "start" }));
+  await expectSectionStart("#portfolio-marcas");
+});

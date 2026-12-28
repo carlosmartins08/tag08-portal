@@ -730,12 +730,6 @@ main section[id] {
   .tag08-home-flow > section {
     scroll-margin-top: 5.5rem;
   }
-
-  /* Defer layout and paint below the fold, retaining the measured height on return. */
-  .tag08-home-flow > section:not(#hero) {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 800px;
-  }
 }
 
 /* Custom editorial styles */
