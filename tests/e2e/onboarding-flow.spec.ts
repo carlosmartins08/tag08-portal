@@ -198,6 +198,10 @@ test("PostgreSQL isolado: resgate explícito, progresso retomável, submissão i
     await next.click();
     await page.locator("#onboarding-good-result").fill("Resultado sintético para teste de onboarding.");
     await next.click();
+    let submissionRequests = 0;
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname === "/api/onboarding" && request.method() === "POST") submissionRequests++;
+    });
     const consents = page.getByRole("checkbox");
     await expect(consents).toHaveCount(3);
     for (let index = 0; index < 3; index += 1) await consents.nth(index).check();
@@ -223,18 +227,22 @@ test("PostgreSQL isolado: resgate explícito, progresso retomável, submissão i
     }
     await page.getByRole("button", { name: "Editar responsáveis" }).click();
     await expect(page.locator("#onboarding-responsible-name")).toHaveValue("QA Sintético P1.2F.1");
+    expect(submissionRequests).toBe(0);
+    await next.click();
     await page.locator("#onboarding-responsible-email").fill("revisado-p12f1@example.invalid");
-    for (const steps of [3, 3, 1, 1, 1, 1, 1]) {
+    for (const steps of [2, 3, 1, 1, 1, 1]) {
       for (let index = 0; index < steps; index += 1) await next.click();
     }
     await page.getByRole("button", { name: "Revisar onboarding" }).click();
     await expect(page.getByText("revisado-p12f1@example.invalid", { exact: true })).toBeVisible();
 
+    expect(submissionRequests).toBe(0);
     const submissionResponsePromise = page.waitForResponse((response) =>
-      response.url().includes("/api/onboarding") && response.request().method() === "POST"
+      new URL(response.url()).pathname === "/api/onboarding" && response.request().method() === "POST"
     );
     await page.getByRole("button", { name: "Confirmar e enviar" }).click();
     const submissionResponse = await submissionResponsePromise;
+    expect(submissionRequests).toBe(1);
     const first = { status: submissionResponse.status(), body: await submissionResponse.json() };
     expect(first.status).toBe(202);
     await expect(page.locator("h2").filter({ hasText: "Informações enviadas com sucesso" }).last()).toBeVisible();

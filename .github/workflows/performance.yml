@@ -6,6 +6,11 @@ on:
     paths:
       - '.github/workflows/performance.yml'
       - 'lighthouserc.*.cjs'
+      - 'tools/home-startup.mjs'
+      - 'tools/prepare-standalone.mjs'
+      - 'src/index.css'
+      - 'src/features/site/pages/Home.tsx'
+      - 'src/components/HeroEditorialStage.tsx'
   schedule:
     - cron: "0 9 * * 1"
 

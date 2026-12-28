@@ -38,6 +38,18 @@ jobs:
     name: Test, build and browser regression
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tag08_qa
+          POSTGRES_DB: tag08_p1_2e2_qa
+          POSTGRES_PASSWORD: qa-${{ github.run_id }}
+        ports:
+          - "127.0.0.1:57312:5432"
+        options: >-
+          --health-cmd "pg_isready -U tag08_qa -d tag08_p1_2e2_qa"
+          --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -55,4 +67,12 @@ jobs:
       - run: npm run continuity:check
       - run: npm run verify:readiness
       - run: npm run content:status
-      - run: npm run test:browser
+      - run: node --test tests/homeStartup.test.mjs
+      - name: Public site with onboarding disabled
+        run: npm run test:browser -- --grep-invert "PostgreSQL isolado"
+      - name: Synthetic onboarding on disposable PostgreSQL 16
+        env:
+          ONBOARDING_TEST_DATABASE_URL: postgresql://tag08_qa:qa-${{ github.run_id }}@127.0.0.1:57312/tag08_p1_2e2_qa
+        run: |
+          DATABASE_URL="$ONBOARDING_TEST_DATABASE_URL" npm run db:migrate
+          npm run test:browser -- tests/e2e/onboarding-flow.spec.ts --grep "PostgreSQL isolado"

@@ -730,6 +730,12 @@ main section[id] {
   .tag08-home-flow > section {
     scroll-margin-top: 5.5rem;
   }
+
+  /* Defer layout and paint below the fold, retaining the measured height on return. */
+  .tag08-home-flow > section:not(#hero) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 800px;
+  }
 }
 
 /* Custom editorial styles */
@@ -811,7 +817,7 @@ main section[id] {
   opacity: 0.78;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 767px) and (pointer: coarse) {
   .hero-editorial-stage__drift {
     animation: none;
   }

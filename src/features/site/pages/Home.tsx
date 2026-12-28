@@ -11,15 +11,13 @@ import { activateOnKeyboard } from "../../../lib/keyboard";
 import { COOKIE_CONSENT_EVENT, grantMarketingConsent, readCookiePreferences, type CookiePreferences } from "../../../lib/cookieConsent";
 import { getLocalizedPath, type RouteLocale } from "../../../config/routeRegistry";
 import { externalContentCopy } from "../../../i18n/externalContent";
-import { HOME_PILOT_COPY, type HomeDiagnosticDiagramCopy } from "../../../i18n/homeCopy";
+import { HOME_PILOT_COPY } from "../../../i18n/homeCopy";
 import HeroEditorialStage from "../../../components/HeroEditorialStage";
 import HomeMethodSection from "./HomeMethodSection";
-import { Suspense, lazy } from "react";
+import DiagnosticDiagram from "../../../components/DiagnosticDiagram";
 import heroTag08StrategyStage from "../../../assets/images/hero_tag08_strategy-stage.webp";
 import creativeLeaderPortrait from "../../../assets/images/creative_leader_portrait_1780449653164.jpg";
 import { getVisibleEvidence, isEvidenceVisible } from "../../../content/publicEvidence";
-
-const DiagnosticDiagram = lazy(() => import("../../../components/DiagnosticDiagram"));
 
 
 
@@ -919,20 +917,7 @@ export default function Home({ onNavigate, contactHref, locale = "pt" }: HomePro
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Suspense
-              fallback={
-                <div className="min-h-[420px] rounded-[28px] border border-white/[0.05] bg-white/[0.02] flex items-center justify-center px-6">
-                  <div className="space-y-3 text-center max-w-md">
-                    <div className="h-3 w-24 rounded-full bg-white/10 mx-auto animate-pulse" />
-                    <div className="h-10 w-64 max-w-full rounded-2xl bg-white/10 mx-auto animate-pulse" />
-                    <div className="h-4 w-80 max-w-full rounded-full bg-white/5 mx-auto animate-pulse" />
-                    <div className="h-4 w-72 max-w-full rounded-full bg-white/5 mx-auto animate-pulse" />
-                  </div>
-                </div>
-              }
-            >
-              <DiagnosticDiagram copy={pilotCopy?.diagnosticDiagram} />
-            </Suspense>
+            <DiagnosticDiagram copy={pilotCopy?.diagnosticDiagram} />
           </motion.div>
 
           {/* CTA INTERMEDIÁRIO APÓS O DIAGNÓSTICO */}
