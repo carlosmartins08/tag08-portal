@@ -3184,8 +3184,11 @@ export default function ClienteOnboarding({ onNavigate, locale }: ClienteOnboard
                         </button>
                       ) : !isReviewing ? (
                         <button
+                          key="review"
                           type="button"
-                          onClick={() => {
+                          onClick={(event) => {
+                            // Keep this click separate from the submit button rendered next.
+                            event.preventDefault();
                             if (validateCurrentStep()) setIsReviewing(true);
                           }}
                           className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-secondary px-6 py-3.5 text-xs font-sans font-bold uppercase tracking-widest text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/70"
@@ -3194,6 +3197,7 @@ export default function ClienteOnboarding({ onNavigate, locale }: ClienteOnboard
                         </button>
                       ) : (
                         <button
+                          key="confirm"
                           type="submit"
                           disabled={isSubmitting}
                         className="inline-flex min-h-11 items-center gap-2 px-6 py-4 bg-brand hover:bg-brand-dark text-black text-xs font-sans font-bold uppercase tracking-widest rounded-xl transition-[background-color,box-shadow] duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_25px_rgba(var(--color-brand-rgb),0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70"

@@ -102,3 +102,39 @@ test.describe("integridade de evidências na Home", () => {
     }
   });
 });
+
+test("atalhos móveis mantêm serviços e cases visíveis após a rolagem", async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route("**/*", route =>
+    new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue() : route.abort()
+  );
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const expectSectionStart = async (id: string) => {
+    // A section can cross the viewport during smooth scrolling and then move
+    // out of view as earlier sections acquire their final height.
+    await expect.poll(() => page.locator(id).evaluate(async section => {
+      const top = section.getBoundingClientRect().top;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const end = section.getBoundingClientRect().top;
+      return Math.abs(top - end) < 1 && end >= -1 && end < innerHeight / 3;
+    })).toBe(true);
+  };
+
+  const selected = page.locator('#diagnostico [role="group"] > button[aria-pressed="true"]');
+  const firstPhase = await selected.getAttribute("aria-label");
+  const signals = page.locator("#diagnostico .tag08-diagnostic-signal");
+  expect(await signals.count()).toBeGreaterThan(0);
+  expect(await signals.evaluateAll(cards => cards.every(card => {
+    const bounds = card.getBoundingClientRect();
+    return bounds.left >= 0 && bounds.right <= innerWidth + 1;
+  }))).toBe(true);
+
+  await page.locator('#hero a[href="#servicos-principais"]').first().click();
+  await expectSectionStart("#servicos-principais");
+  await page.locator("#portfolio-marcas").evaluate(element => element.scrollIntoView({ block: "start" }));
+  await expectSectionStart("#portfolio-marcas");
+  await expect(selected).toHaveAttribute("aria-label", firstPhase!);
+});

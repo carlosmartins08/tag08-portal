@@ -811,7 +811,7 @@ main section[id] {
   opacity: 0.78;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 767px) and (pointer: coarse) {
   .hero-editorial-stage__drift {
     animation: none;
   }
