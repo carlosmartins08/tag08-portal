@@ -43,6 +43,8 @@ test.describe("integridade de evidências na Home", () => {
       await page.goto("/", { waitUntil: "domcontentloaded" });
 
       const diagram = page.getByTestId("diagnostic-diagram");
+      await expect(diagram).toHaveCount(1);
+      await expect(page.locator("#problema").getByTestId("diagnostic-diagram")).toHaveCount(1);
       const pillars = diagram.getByRole("button");
       await expect(pillars).toHaveCount(3);
       await diagram.evaluate((element) => element.scrollIntoView({ block: "center" }));
@@ -54,6 +56,7 @@ test.describe("integridade de evidências na Home", () => {
       await expect(pillars.nth(1)).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(pillars.nth(1)).toHaveAttribute("aria-pressed", "true");
+      await expect(diagram).toHaveCount(1);
       await expect(diagram.getByTestId("diagnostic-focus")).toContainText(/Sincronia de canais/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBeTruthy();
     }
